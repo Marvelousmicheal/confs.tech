@@ -41,7 +41,7 @@ const CookieConsent: React.FC = () => {
       className={styles.cookieConsent}
       role='dialog'
       aria-live='polite'
-      aria-labelledby='cookieConsentHeading'
+      aria-label='Cookie consent'
       aria-describedby='cookieConsentDescription'
     >
       <div className={styles.content}>
