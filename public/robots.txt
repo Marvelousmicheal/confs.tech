@@ -4,4 +4,3 @@ Allow: /
 
 # Sitemap location
 Sitemap: https://confs.tech/sitemap.xml
-Allow: /
