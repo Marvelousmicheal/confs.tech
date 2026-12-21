@@ -38,7 +38,7 @@ const Twitter = () => {
         style={{
           display: 'inline-block',
           padding: '6px 12px',
-          backgroundColor: '#1da1f2',
+          backgroundColor: '#167cba',
           color: 'white',
           textDecoration: 'none',
           borderRadius: '4px',
