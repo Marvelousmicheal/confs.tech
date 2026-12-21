@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet'
+import { useLocation } from 'react-router-dom'
 import { useDarkModeContext } from 'src/contexts/DarkModeContext'
 
 /*
@@ -17,6 +18,9 @@ const Head = () => {
   const {
     values: { darkModeEnabled },
   } = useDarkModeContext()
+  const { pathname } = useLocation()
+  // Not in index.html: it is served for every route, so it can't name one
+  const canonicalUrl = `https://confs.tech${pathname.replace(/(.)\/+$/, '$1')}`
 
   const faviconUrl = darkModeEnabled ? '/favicon-dark.png' : '/favicon.png'
 
@@ -30,12 +34,13 @@ const Head = () => {
         />
         <meta name='description' content={description} />
         <title>confs.tech | Find your next tech conference</title>
+        <link rel='canonical' href={canonicalUrl} />
         <link
           href='https://fonts.googleapis.com/css?family=Merriweather|Lato'
           rel='stylesheet'
         />
 
-        <meta content='/logo.png' property='og:image' />
+        <meta content='https://confs.tech/logo.png' property='og:image' />
         <meta
           content='Confs.tech | List of tech conferences: JavaScript, UX / Design, Ruby'
           property='og:site_name'
